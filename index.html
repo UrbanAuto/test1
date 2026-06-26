@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Auto | Пригін авто під ключ з США та Європи</title>
+  <meta name="description" content="Urban Auto: пригін авто з США та Європи під ключ. Підбір, аукціон, логістика, розмитнення, ремонт і реєстрація в Україні." />
+  <link rel="icon" type="image/jpeg" href="Logo-photoaidcom-cropped.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-soft: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f0f1f4;
+      --text: #13151b;
+      --muted: #4d5261;
+      --primary: #b44848;
+      --accent: #626878;
+      --warning: #a86e2d;
+      --shadow: 0 20px 36px rgba(21, 34, 64, 0.12);
+      --border: rgba(82, 88, 105, 0.2);
+      --radius: 22px;
+      --max: 1220px;
+      --grad: linear-gradient(135deg, #1b1f2b 0%, #353845 45%, #cc5252 100%);
+      --line: #bc4141;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: "Manrope", sans-serif;
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(255, 255, 255, 0.08), transparent 60%),
+                  radial-gradient(900px 420px at 88% 12%, rgba(217, 91, 91, 0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .container { width: min(100% - 32px, var(--max)); margin: 0 auto; }
+    section { padding: 70px 0; position: relative; }
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.7rem, 3.8vw, 3rem);
+      line-height: 1.1;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .section-subtitle { color: var(--muted); max-width: 800px; margin-bottom: 28px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-text {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-text::after {
+      content: "";
+      margin-top: 4px;
+      width: 100%;
+      height: 2px;
+      background: var(--line);
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .hero { padding-top: 84px; }
+    .hero-grid {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.52));
+      color: #202633;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 7vw, 4.2rem);
+      line-height: 0.96;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub { font-size: clamp(1rem, 2.7vw, 1.3rem); color: var(--muted); margin-bottom: 18px; max-width: 700px; }
+    .cta-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .text-link::after {
+      content: "→";
+      transition: transform 0.2s ease;
+    }
+    .text-link:hover::after { transform: translateX(3px); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      transition: 0.28s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c73f3f, #ef6b57);
+      color: #fff;
+      border: 1px solid rgba(126, 30, 30, 0.28);
+      box-shadow: 0 16px 30px rgba(180, 72, 72, 0.28), inset 0 -3px 0 rgba(86, 10, 10, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .badge-row { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge {
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 13px;
+      color: var(--text);
+      font-weight: 650;
+      font-size: 0.82rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(170deg, rgba(22, 26, 38, 0.98), rgba(31, 37, 52, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 0%, rgba(217, 91, 91, 0.32), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-card .muted { color: rgba(255, 255, 255, 0.78); }
+
+    .hero-visual {
+      position: relative;
+      min-height: 240px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #111722;
+    }
+
+    .hero-main-shot {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(180deg, rgba(8, 10, 14, 0.1), rgba(8, 10, 14, 0.72)), url('BMW%20X3.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-visual-badge {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      z-index: 2;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-visual-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .hero-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-thumb {
+      min-height: 94px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-thumb::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .stat b { display: block; font-size: 1.35rem; font-family: "Space Grotesk", sans-serif; }
+    .stat span { color: rgba(255, 255, 255, 0.74); font-size: 0.84rem; }
+
+    .hero-proof-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-proof-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-proof-item b {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.94rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: color-mix(in srgb, var(--surface) 89%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: 0.25s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .steps .card h3,
+    .usp-item h3,
+    .faq-item h3 { margin: 0 0 8px; font-size: 1rem; }
+    .muted { color: var(--muted); }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .calc-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-grid { display: grid; gap: 12px; }
+
+    .input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+      color: var(--text);
+      padding: 12px;
+      font: inherit;
+      transition: 0.2s ease;
+    }
+
+    .input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: color-mix(in srgb, var(--primary) 70%, white 8%);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+      overflow: hidden;
+    }
+
+    .phone-prefix {
+      padding: 0 12px;
+      font-weight: 700;
+      color: var(--text);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .phone-wrap .phone-input {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      padding-left: 10px;
+      max-width: 100%;
+    }
+
+    .phone-wrap:focus-within {
+      border-color: color-mix(in srgb, var(--primary) 70%, white 8%);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+
+    .calc-result {
+      background: linear-gradient(160deg, color-mix(in srgb, var(--surface-2) 90%, transparent), color-mix(in srgb, var(--surface) 85%, transparent));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .calc-result strong { font-size: 1.4rem; font-family: "Space Grotesk", sans-serif; display: block; margin: 8px 0; }
+    .calc-topline {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #7c2d2d;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .result-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(180, 72, 72, 0.1);
+      border: 1px solid rgba(180, 72, 72, 0.18);
+      color: #7a2d2d;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .calc-contact-form {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .calc-locked {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(180, 72, 72, 0.42);
+      background: linear-gradient(180deg, rgba(180, 72, 72, 0.05), rgba(255, 255, 255, 0.6));
+    }
+
+    .before-after {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+      margin-top: 18px;
+    }
+
+    .slider-wrap {
+      --split: 50%;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 290px;
+    }
+
+    .ba-after, .ba-before {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .ba-after { background-image: linear-gradient(140deg, #30394f, #0f3a52); }
+    .ba-before {
+      background-image: linear-gradient(140deg, #6a1f1f, #2e0f11);
+      width: 100%;
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      transform: translateX(-1px);
+      background: rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .ba-range {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: calc(100% - 24px);
+    }
+
+    .ba-labels {
+      position: absolute;
+      inset: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      color: #fff;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      pointer-events: none;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.83rem;
+    }
+    .filter-btn.active {
+      background: color-mix(in srgb, var(--primary) 18%, var(--surface));
+      color: var(--text);
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
+
+    .proof-strip,
+    .urgency-strip {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(24, 28, 39, 0.96), rgba(46, 53, 70, 0.94));
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .proof-strip-grid,
+    .risk-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .proof-shot {
+      min-height: 210px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .proof-shot::before,
+    .case-image::before,
+    .review-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 15, 24, 0.02), rgba(11, 15, 24, 0.68));
+    }
+
+    .proof-shot span {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 2;
+      font-weight: 800;
+    }
+
+    .risk-card {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .case-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .case-card {
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .case-card:hover { transform: translateY(-4px); }
+    .case-image {
+      height: 170px;
+      background: linear-gradient(125deg, #30333d, #5a5f70 65%, #8e3b3b);
+      position: relative;
+    }
+
+    .case-image.photo {
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+
+    .case-image::after {
+      content: "AUTO";
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.1em;
+    }
+
+    .case-image.photo::after { content: ""; }
+
+    .case-body { padding: 14px; }
+    .meta { color: var(--muted); font-size: 0.82rem; }
+    .case-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .case-badge {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(180, 72, 72, 0.08);
+      border: 1px solid rgba(180, 72, 72, 0.16);
+      color: #803535;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .case-cta {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .stars { color: #f6c34b; letter-spacing: 0.08em; }
+    .review-card {
+      overflow: hidden;
+      padding: 0;
+    }
+    .review-media {
+      position: relative;
+      min-height: 190px;
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+    .review-content {
+      padding: 16px;
+    }
+    .review-proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(24, 32, 46, 0.06);
+      border: 1px solid rgba(24, 32, 46, 0.08);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .video-preview {
+      min-height: 170px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #12141a;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .video-preview video {
+      display: block;
+      width: 100%;
+      min-height: 170px;
+      max-height: 320px;
+      object-fit: cover;
+      background: #0f1117;
+    }
+
+    .video-label {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid color-mix(in srgb, var(--line) 28%, var(--border));
+      background: linear-gradient(135deg, #ffffff, #f3f4f8 58%, #f7e9e9);
+      box-shadow: 0 6px 14px rgba(28, 35, 52, 0.08);
+      color: #1a2130;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .trust {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+    }
+
+    .trust b { display: block; font-size: 1.1rem; }
+
+    .usp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      padding: 12px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      position: relative;
+      padding-right: 20px;
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    .contacts-wrap { display: grid; gap: 16px; }
+    .map {
+      width: 100%;
+      min-height: 300px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    iframe { border: 0; width: 100%; height: 100%; min-height: 300px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .socials a {
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .floating {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 95;
+      display: none;
+      gap: 8px;
+    }
+
+    .float-btn {
+      text-decoration: none;
+      color: #fff;
+      background: #252933;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      border-radius: 999px;
+      padding: 10px 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    .float-btn.telegram { background: #1d76d2; }
+    .float-btn.call { background: #2c313d; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 140;
+      padding: 14px;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(100%, 560px);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-height: 92vh;
+      overflow: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-kicker {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .close {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+
+    .quiz-progress {
+      height: 8px;
+      border-radius: 999px;
+      background: #eceff4;
+      overflow: hidden;
+      margin: 14px 0 18px;
+    }
+
+    .quiz-progress-bar {
+      width: var(--progress, 25%);
+      height: 100%;
+      background: linear-gradient(135deg, #c73f3f, #ef6b57);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-step {
+      display: none;
+      gap: 12px;
+    }
+
+    .quiz-step.active { display: grid; }
+
+    .choice-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .choice-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice-card {
+      height: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-2) 82%, transparent);
+      transition: 0.2s ease;
+      font-weight: 700;
+    }
+
+    .choice-option input:checked + .choice-card {
+      border-color: rgba(180, 72, 72, 0.55);
+      background: rgba(180, 72, 72, 0.08);
+      box-shadow: 0 0 0 3px rgba(180, 72, 72, 0.1);
+    }
+
+    .step-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .quiz-note {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(24, 32, 46, 0.05);
+      border: 1px solid rgba(24, 32, 46, 0.08);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .case-modal-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .case-modal-image {
+      min-height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .case-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    [data-parallax] { transform: translateY(var(--parallax, 0)); }
+
+    @media (min-width: 720px) {
+      .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 26px; }
+      .proof-strip-grid { grid-template-columns: 1.05fr 0.95fr 0.95fr; }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .calc-grid { grid-template-columns: 1.1fr 0.9fr; }
+      .before-after { grid-template-columns: 1fr 1fr; }
+      .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .usp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contacts-wrap { grid-template-columns: 0.95fr 1.05fr; }
+      .footer-row { flex-direction: row; align-items: center; }
+      .risk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .case-modal-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .case-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 719px) {
+      section { padding: 52px 0; }
+      .hero { padding-top: 56px; }
+      .hero-title { font-size: clamp(2rem, 10vw, 3rem); }
+      .choice-grid { grid-template-columns: 1fr; }
+      .hero-thumbs { grid-template-columns: 1fr 1fr; }
+      .hero-thumbs .hero-thumb:last-child { grid-column: span 2; }
+      .stats { grid-template-columns: 1fr; }
+      .btn-row { flex-direction: column; }
+      .btn-row .btn,
+      .case-cta,
+      .step-actions .btn,
+      .step-actions .btn-secondary { width: 100%; }
+      .floating {
+        display: grid;
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .float-btn {
+        justify-content: center;
+        padding: 12px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-text">Urban Auto</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how">Як це працює</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#cases">Кейси</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero reveal in" data-parallax>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Підбір, доставка, ремонт, реєстрація</div>
+          <h1 class="hero-title">Підберемо і привеземо авто, яке буде вигіднішим за ринок України на $4 000-$8 000</h1>
+          <p class="hero-sub">Отримайте 3 перевірені варіанти під ваш бюджет, реальні фото з аукціону, прогноз ремонту і фінальний кошторис ще до ставки. Без сюрпризів після покупки.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-modal-open="modalSelect">Отримати 3 варіанти авто</button>
+            <a class="text-link" href="#cases">Подивитися реальні кейси</a>
+          </div>
+          <p class="cta-note">За 2 хвилини в квізі зафіксуємо ваш запит і повернемося з підбіркою та попереднім бюджетом у робочий час.</p>
+          <div class="badge-row">
+            <span class="badge">8+ років</span>
+            <span class="badge">1000+ авто</span>
+            <span class="badge">до 15 хв на перший контакт</span>
+            <span class="badge">ремонт під ключ</span>
+            <span class="badge">прозоро і по договору</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-visual">
+            <div class="hero-main-shot"></div>
+            <div class="hero-visual-badge">Реальна видача клієнту • BMW X3</div>
+            <div class="hero-visual-caption">
+              <div>
+                <b>Кейс під ключ за 78 днів</b>
+                <div class="muted">Підбір лота, доставка, ремонт, постановка на облік</div>
+              </div>
+              <span class="result-chip">Економія $6 800</span>
+            </div>
+          </div>
+          <h2 style="margin:0 0 8px">Преміум-сервіс із візуальним контролем на кожному етапі</h2>
+          <p class="muted">Ви отримуєте фото і відео з аукціону, порту, ремонту та видачі. До ставки ми показуємо ризики, після покупки фіксуємо кожну витрату.</p>
+          <div class="stats">
+            <div class="stat"><b data-counter="8" data-suffix="+">0</b><span>років досвіду</span></div>
+            <div class="stat"><b data-counter="1000" data-suffix="+">0</b><span>реальних пригнаних авто</span></div>
+            <div class="stat"><b data-counter="95" data-suffix="%">0</b><span>клієнтів по рекомендації</span></div>
+          </div>
+          <div class="hero-thumbs">
+            <div class="hero-thumb" data-label="Фото з аукціону" style="background-image:linear-gradient(180deg, rgba(10, 12, 18, 0.08), rgba(10, 12, 18, 0.66)), url('Tesla%20Model%203%202021.png')"></div>
+            <div class="hero-thumb" data-label="Контроль ремонту" style="background-image:linear-gradient(180deg, rgba(10, 12, 18, 0.08), rgba(10, 12, 18, 0.66)), url('AudiA4_New.jpg')"></div>
+            <div class="hero-thumb" data-label="Готовий результат" style="background-image:linear-gradient(180deg, rgba(10, 12, 18, 0.08), rgba(10, 12, 18, 0.66)), url('rav4.jpg')"></div>
+          </div>
+          <div class="hero-proof-list">
+            <div class="hero-proof-item"><span>01</span><div><b>Безпечна ставка</b><div class="muted">Оцінюємо пошкодження, ліквідність і межу торгів до покупки.</div></div></div>
+            <div class="hero-proof-item"><span>02</span><div><b>Фіксуємо бюджет</b><div class="muted">Даємо прогноз витрат і не відкриваємо нові платежі без погодження.</div></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="urgency-strip">
+          <div class="proof-strip-grid">
+            <div>
+              <div class="eyebrow" style="margin-bottom:10px;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.14)">Чому варто звернутися зараз</div>
+              <h2 style="margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.4rem,3vw,2.2rem)">Беремо в роботу обмежену кількість авто щотижня, щоб не втрачати якість контролю</h2>
+              <p class="muted" style="margin:0">Якщо почати зараз, ми встигнемо відсіяти слабкі лоти, підготувати ставку й зафіксувати реальний бюджет ще до того, як ринок знову піде вгору.</p>
+            </div>
+            <div class="risk-card">
+              <b>Що знімає ризик</b>
+              <p class="muted">Договір, фото/відеозвітність, погодження всіх витрат і підтримка до видачі авто.</p>
+            </div>
+            <div class="risk-card">
+              <b>Що отримуєте після заявки</b>
+              <p class="muted">Перший контакт до 15 хв, короткий бриф і добірка варіантів під ваш бюджет.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <h2 class="section-title">Що ви бачите ще до покупки авто</h2>
+        <p class="section-subtitle">Довіра в цій ніші починається не з обіцянок, а з візуального підтвердження процесу. Саме тому показуємо не тільки готовий результат, а й увесь шлях.</p>
+        <div class="proof-strip">
+          <div class="proof-strip-grid">
+            <div class="proof-shot" style="background-image:url('Tesla%20Model%203%202021.png')"><span>1. Фото лота, VIN-історія, аналіз пошкоджень і межа безпечної ставки</span></div>
+            <div class="proof-shot" style="background-image:url('AudiA4_New.jpg')"><span>2. Відновлення з фотоетапами ремонту та погодженими роботами</span></div>
+            <div class="proof-shot" style="background-image:url('Mustang%20mach%20E.jpg')"><span>3. Фінальна видача з готовим авто, документами й прозорим результатом</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="reveal">
+      <div class="container steps">
+        <h2 class="section-title">Як це працює</h2>
+        <p class="section-subtitle">Беремо весь процес на себе: від підбору лота до моменту, коли ви отримуєте ключі і документи. Без хаосу, з чіткими етапами та контрольними точками.</p>
+        <div class="grid-3">
+          <article class="card"><div class="icon">🔎</div><h3>1. Підбір</h3><p class="muted">Формуємо технічне ТЗ: бюджет, бренд, клас, комплектація, ризики, ліквідність на вторинному ринку.</p></article>
+          <article class="card"><div class="icon">🏷️</div><h3>2. Аукціон / покупка</h3><p class="muted">Перевіряємо історію, пробіг, пошкодження, продажну статистику і визначаємо безпечну ставку.</p></article>
+          <article class="card"><div class="icon">🚚</div><h3>3. Доставка</h3><p class="muted">Організовуємо логістику, бронювання контейнера та контроль переміщення на кожному етапі.</p></article>
+          <article class="card"><div class="icon">📄</div><h3>4. Розмитнення</h3><p class="muted">Готуємо пакет документів і робимо чесний прорахунок платежів до входу авто в Україну.</p></article>
+          <article class="card"><div class="icon">🛠️</div><h3>5. Ремонт під ключ</h3><p class="muted">Кузовні роботи, фарбування, запчастини, електрика, ходова, діагностика і фінальний контроль якості.</p></article>
+          <article class="card"><div class="icon">✅</div><h3>6. Видача / реєстрація</h3><p class="muted">Передаємо готовий автомобіль, допомагаємо з постановкою на облік та фінальними документами.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="reveal" data-parallax>
+      <div class="container">
+        <h2 class="section-title">Калькулятор розмитнення</h2>
+        <p class="section-subtitle">Порахувати суму недостатньо. Після розрахунку ви зможете відкрити детальний кошторис і отримати його в месенджер разом із консультацією по вашому кейсу.</p>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="form-grid">
+              <label>Ціна авто на аукціоні, $<input class="input" id="price" type="number" min="100" value="12000" /></label>
+              <label>Рік випуску<input class="input" id="year" type="number" min="2005" max="2026" value="2020" /></label>
+              <label>Тип пального
+                <select id="fuel">
+                  <option value="petrol">Бензин</option>
+                  <option value="diesel">Дизель</option>
+                  <option value="hybrid">Гібрид</option>
+                  <option value="electric">Електро</option>
+                </select>
+              </label>
+              <label id="powerLabel">Об'єм двигуна (л)
+                <select id="power"></select>
+              </label>
+              <button class="btn btn-primary" id="calcBtn">Розрахувати</button>
+            </div>
+          </div>
+          <div class="calc-result" id="calcResult">
+            <div class="calc-topline">Фінальний бюджет до покупки</div>
+            <h3 style="margin:0 0 6px">Орієнтовний бюджет в Україні</h3>
+            <strong>$0</strong>
+            <p class="muted" id="calcBreakdown">Вкажіть параметри авто, щоб побачити деталізацію: мито, акциз, ПДВ та логістику.</p>
+            <div class="calc-locked" id="calcLeadGate">
+              <b>Відкрийте деталізацію та заберіть прорахунок у месенджер</b>
+              <p class="muted" style="margin:8px 0 0">Залиште контакти, і ми покажемо детальний бюджет, а також підкажемо, де в цьому кейсі можна зекономити без ризику.</p>
+            </div>
+            <form class="calc-contact-form lead-form" id="calcLeadForm" data-lead-type="Калькулятор розмитнення">
+              <label>Ім'я<input class="input" name="name" required /></label>
+              <label>Телефон
+                <div class="phone-wrap">
+                  <span class="phone-prefix">+38</span>
+                  <input class="input phone-input" name="phone" required inputmode="numeric" autocomplete="off" placeholder="0661234567" maxlength="10" minlength="10" pattern="0(?!0{9})[0-9]{9}" title="Введіть коректний номер у форматі 0661234567" />
+                </div>
+              </label>
+              <input type="hidden" name="calc_price" id="calcLeadPrice" />
+              <input type="hidden" name="calc_year" id="calcLeadYear" />
+              <input type="hidden" name="calc_fuel" id="calcLeadFuel" />
+              <input type="hidden" name="calc_power" id="calcLeadPower" />
+              <input type="hidden" name="calc_total" id="calcLeadTotal" />
+              <button class="btn btn-primary" type="submit">Відкрити деталізацію і отримати прорахунок</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="repair" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Ремонт під ключ</h2>
+        <p class="section-subtitle">Ми не передаємо ремонт стороннім СТО без контролю. Власна команда відповідає за результат: від геометрії кузова до полірування перед видачею.</p>
+        <div class="grid-3">
+          <article class="card"><div class="icon">🚘</div><h3>Кузовні роботи</h3><p class="muted">Відновлення після ДТП, рихтування, заміна елементів та контроль геометрії.</p></article>
+          <article class="card"><div class="icon">🎨</div><h3>Фарбування</h3><p class="muted">Підбір кольору, локальні та комплексні роботи, захисні покриття.</p></article>
+          <article class="card"><div class="icon">📦</div><h3>Запчастини</h3><p class="muted">Підбір оптимальних запчастин за ціною/якістю з прогнозом термінів.</p></article>
+          <article class="card"><div class="icon">🧰</div><h3>Підвіска і ходова</h3><p class="muted">Повна ревізія вузлів, заміна зношених деталей, тест-драйв і повторний контроль.</p></article>
+          <article class="card"><div class="icon">⚡</div><h3>Електрика</h3><p class="muted">Діагностика блоків, датчиків, систем безпеки та усунення прихованих помилок.</p></article>
+          <article class="card"><div class="icon">✨</div><h3>Підготовка до продажу</h3><p class="muted">Детейлінг, хімчистка, фінальні фото та прозорий звіт по виконаних роботах.</p></article>
+        </div>
+
+        <div class="before-after">
+          <div>
+            <div class="slider-wrap card" style="padding:0">
+            <div class="ba-after" style="background-image:url('AudiA4_New.jpg');background-position:center"></div>
+            <div class="ba-before" id="baBefore1" style="background-image:url('AudiA4_Old.jpg');background-position:center"></div>
+            <div class="ba-divider"></div>
+            <div class="ba-labels"><span>До</span><span>Після</span></div>
+            <input class="ba-range" type="range" min="1" max="99" value="50" data-target="baBefore1" />
+          </div>
+            <p class="muted" style="margin:8px 2px 0">Audi A4: Old → New</p>
+          </div>
+          <div>
+            <div class="slider-wrap card" style="padding:0">
+            <div class="ba-after" style="background-image:url('CherokeeNew.jpg');background-position:center"></div>
+            <div class="ba-before" id="baBefore2" style="background-image:url('JeepOld.jpg');background-position:center"></div>
+            <div class="ba-divider"></div>
+            <div class="ba-labels"><span>До</span><span>Після</span></div>
+            <input class="ba-range" type="range" min="1" max="99" value="50" data-target="baBefore2" />
+          </div>
+            <p class="muted" style="margin:8px 2px 0">Jeep Cherokee: Old → New</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Кейси з повною історією, а не просто фото авто</h2>
+        <p class="section-subtitle">Кожна картка нижче показує не лише машину, а й результат: що хотів клієнт, який був ризик, як ми його обійшли і що людина отримала в підсумку.</p>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Усі</button>
+          <button class="filter-btn" data-filter="electro">Електро</button>
+          <button class="filter-btn" data-filter="petrol">Бензин</button>
+          <button class="filter-btn" data-filter="crossover">Кросовер</button>
+          <button class="filter-btn" data-filter="sedan">Седан</button>
+        </div>
+        <div class="case-grid" id="caseGrid">
+          <article class="case-card" data-tags="electro sedan" data-case-title="Tesla Model 3 / 2021" data-case-image="Tesla%20Model%203%202021.png" data-case-request="Клієнту був потрібен електроседан до $24 000 під щоденне місто та мінімальні витрати на сервіс." data-case-risk="Було кілька лотів із ризиком по геометрії та батареї, тому відмовилися від дешевших, але сумнівних варіантів." data-case-solution="Знайшли лот IAAI, підтвердили стан батареї, заклали ремонт і логістику до ставки." data-case-result="Фінальна економія відносно локального ринку склала $7 400, авто видали в Києві через 72 дні."><div class="case-image photo" style="background-image:url('Tesla%20Model%203%202021.png');background-position:center 56%"></div><div class="case-body"><b>Tesla Model 3 / 2021</b><p class="meta">IAAI • Київ • 72 дні • економія $7 400</p><div class="case-badges"><span class="case-badge">Запит: EV до $24k</span><span class="case-badge">Ризик: батарея</span></div><p class="muted">Показали клієнту 3 лоти, відсікли слабкі варіанти й дали прогноз ще до торгів.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+          <article class="case-card" data-tags="petrol crossover" data-case-title="BMW X3 / 2020" data-case-image="BMW%20X3.jpg" data-case-request="Потрібен кросовер преміум-класу для сім'ї з ліквідністю на вторинному ринку." data-case-risk="Критичним було не зайти в дорогий ремонт передка і не переплатити на аукціоні." data-case-solution="Прорахували межу торгів, підтвердили історію пошкоджень і зібрали ремонт під ключ по погодженому бюджету." data-case-result="Клієнт отримав готовий BMW X3 у Львові через 78 днів з економією $6 800 проти схожих авто в Україні."><div class="case-image photo" style="background-image:url('BMW%20X3.jpg')"></div><div class="case-body"><b>BMW X3 / 2020</b><p class="meta">Copart • Львів • 78 днів • економія $6 800</p><div class="case-badges"><span class="case-badge">Запит: сімейний SUV</span><span class="case-badge">Ризик: передок</span></div><p class="muted">Клієнт бачив фото ремонту, логістику й фінальні витрати на кожному етапі.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+          <article class="case-card" data-tags="petrol sedan" data-case-title="Volkswagen Passat / 2019" data-case-image="PASSAT%202019.jpg" data-case-request="Шукали практичний седан під щоденні поїздки, без переплати за бренд." data-case-risk="Основний ризик був у прихованих косметичних пошкодженнях і можливому завищенні бюджету на відновлення." data-case-solution="Підібрали лот з прогнозованим ремонтом і ще до ставки показали клієнту фінальну економіку." data-case-result="Passat прибув до Києва за 68 днів, а загальна економія склала $5 100."><div class="case-image photo" style="background-image:url('PASSAT%202019.jpg')"></div><div class="case-body"><b>Volkswagen Passat / 2019</b><p class="meta">Copart • Київ • 68 днів • економія $5 100</p><div class="case-badges"><span class="case-badge">Запит: практичний седан</span><span class="case-badge">Ризик: косметика</span></div><p class="muted">Формат для тих, хто хоче чіткий бюджет без непередбачуваних витрат.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+          <article class="case-card" data-tags="electro crossover" data-case-title="Ford Mustang Mach-E / 2022" data-case-image="Mustang%20mach%20E.jpg" data-case-request="Клієнт хотів сучасний електрокросовер із запасом ходу для міста і траси." data-case-risk="На ринку багато лотів з непрозорим станом електросистеми, тому робили акцент на перевірці історії." data-case-solution="Знайшли живий варіант, окремо закрили питання по логістиці та підтвердили комплектність до покупки." data-case-result="Авто видали в Одесі через 81 день, підсумкова вигода проти українського ринку склала $8 300."><div class="case-image photo" style="background-image:url('Mustang%20mach%20E.jpg')"></div><div class="case-body"><b>Ford Mustang Mach-E / 2022</b><p class="meta">IAAI • Одеса • 81 день • економія $8 300</p><div class="case-badges"><span class="case-badge">Запит: EV SUV</span><span class="case-badge">Ризик: електрика</span></div><p class="muted">Пояснили ризики до ставки і підготували клієнта до повного бюджету без ілюзій.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+          <article class="case-card" data-tags="petrol crossover" data-case-title="Hyundai Tucson / 2021" data-case-image="Tucson.jpg" data-case-request="Бюджетний кросовер для родини з фокусом на швидке отримання готового авто." data-case-risk="Потрібно було не вилетіти за рамки бюджету через ремонт і логістику." data-case-solution="Заздалегідь погодили компроміси по комплектації, щоб утримати фінальну суму в межах цілі." data-case-result="Готовий Tucson у Дніпрі за 70 днів, клієнт зекономив $4 900 проти локальних пропозицій."><div class="case-image photo" style="background-image:url('Tucson.jpg')"></div><div class="case-body"><b>Hyundai Tucson / 2021</b><p class="meta">Copart • Дніпро • 70 днів • економія $4 900</p><div class="case-badges"><span class="case-badge">Запит: сімейний бюджет</span><span class="case-badge">Ризик: рамка бюджету</span></div><p class="muted">Показали, де варто не переплачувати, і зібрали адекватний підсумок по витратах.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+          <article class="case-card" data-tags="petrol crossover" data-case-title="Toyota RAV4 / 2021" data-case-image="rav4.jpg" data-case-request="Потрібен ліквідний кросовер під сімейне використання і подальший спокійний перепродаж." data-case-risk="На старті клієнт сумнівався, що імпорт буде вигіднішим за готове авто в Україні." data-case-solution="Порівняли локальний ринок, показали повний бюджет і довели економіку на реальних цифрах." data-case-result="RAV4 приїхав до Вінниці за 69 днів і дав $5 600 різниці від аналогів в Україні."><div class="case-image photo" style="background-image:url('rav4.jpg')"></div><div class="case-body"><b>Toyota RAV4 / 2021</b><p class="meta">Copart • Вінниця • 69 днів • економія $5 600</p><div class="case-badges"><span class="case-badge">Запит: ліквідний SUV</span><span class="case-badge">Ризик: сумнів у вигоді</span></div><p class="muted">Кейс для тих, хто вагається між готовим авто тут і пригоном під ключ.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+          <article class="case-card" data-tags="electro crossover" data-case-title="Volkswagen ID.4 / 2022" data-case-image="VW%20ID%204.png" data-case-request="Клієнт хотів просторий електрокросовер для щоденних поїздок і зарядки вдома." data-case-risk="Важливо було не потрапити на лот із проблемною високовольтною частиною." data-case-solution="Підтвердили історію, закрили питання по логістиці та дали деталізований кошторис ще до оплати." data-case-result="Фінальна вигода склала $8 050, авто видали у Львові через 77 днів."><div class="case-image photo" style="background-image:url('VW%20ID%204.png')"></div><div class="case-body"><b>Volkswagen ID.4 / 2022</b><p class="meta">IAAI • Львів • 77 днів • економія $8 050</p><div class="case-badges"><span class="case-badge">Запит: просторий EV</span><span class="case-badge">Ризик: HV система</span></div><p class="muted">Показали не тільки гарне фото, а й повний маршрут від лота до видачі.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+          <article class="case-card" data-tags="electro crossover" data-case-title="Nissan Ariya / 2023" data-case-image="Nissan%20Ariya.png" data-case-request="Запит на свіжий електрокросовер з актуальним дизайном і зрозумілим бюджетом під ключ." data-case-risk="Ключовим було не вийти за фінансову межу через популярність моделі." data-case-solution="Підібрали лот у правильному діапазоні ціни й розклали бюджет по етапах без прихованих витрат." data-case-result="Клієнт у Харкові отримав Ariya через 79 днів, економія склала $7 700."><div class="case-image photo" style="background-image:url('Nissan%20Ariya.png')"></div><div class="case-body"><b>Nissan Ariya / 2023</b><p class="meta">Copart • Харків • 79 днів • економія $7 700</p><div class="case-badges"><span class="case-badge">Запит: новий EV</span><span class="case-badge">Ризик: перевищення бюджету</span></div><p class="muted">Добре працює для людей, яким важливо бачити фінальну математику ще до торгів.</p><button class="btn btn-primary case-cta" type="button">Дивитись повний кейс</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reveal" data-parallax>
+      <div class="container">
+        <h2 class="section-title">Відгуки клієнтів</h2>
+        <p class="section-subtitle">Щоб відгуки не виглядали абстрактно, ми прив'язуємо їх до конкретних авто, результатів і форматів доказу: фото, відео та повторні звернення.</p>
+        <div class="reviews-grid">
+          <article class="card review-card"><div class="review-media" style="background-image:url('Tesla%20Model%203%202021.png')"></div><div class="review-content"><p class="stars">★★★★★</p><b>Андрій, Київ • Tesla Model 3</b><p class="muted">"Привезли Tesla без сюрпризів по ремонту. До ставки вже бачив усю математику, а після покупки отримував фото і відео з кожного етапу."</p><div class="review-proof">Верифікація: фотоетапи + видача в Києві</div></div></article>
+          <article class="card review-card"><div class="review-media" style="background-image:url('BMW%20X3.jpg')"></div><div class="review-content"><p class="stars">★★★★★</p><b>Ігор, Львів • BMW X3</b><p class="muted">"Боявся прихованих доплат. У підсумку все було погоджено наперед: від ставки до ремонту. Це й переконало замовити саме тут."</p><div class="review-proof">Верифікація: повторне звернення по другому авто</div></div></article>
+          <article class="card review-card"><div class="review-media" style="background-image:url('Mustang%20mach%20E.jpg')"></div><div class="review-content"><p class="stars">★★★★★</p><b>Максим, Одеса • Mustang Mach-E</b><p class="muted">"Результат виглядав сильніше, ніж очікував. Особливо цінно, що команда не тиснула, а чесно пояснила, які лоти краще не брати."</p><div class="review-proof">Верифікація: відеоогляд при видачі</div></div></article>
+        </div>
+
+        <div class="before-after" style="margin-top:16px">
+          <div>
+            <div class="video-preview">
+              <video controls preload="metadata" playsinline>
+                <source src="AcordOld.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="video-label">Огляд авто при розвантаженні</div>
+          </div>
+          <div>
+            <div class="video-preview">
+              <video controls preload="metadata" playsinline>
+                <source src="video_Tiguan.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="video-label">Огляд авто при розвантаженні</div>
+          </div>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust"><b data-counter="95" data-suffix="%">0</b><span class="muted">по рекомендаціях</span></div>
+          <div class="trust"><b data-counter="62" data-suffix="%">0</b><span class="muted">повторні замовлення</span></div>
+          <div class="trust"><b data-counter="100" data-suffix="%">0</b><span class="muted">підтримка на кожному етапі</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="usp" class="reveal">
+      <div class="container">
+        <h2 class="section-title">Чому обирають нас</h2>
+        <p class="section-subtitle">Ми не просто веземо авто. Ми керуємо ризиком клієнта, контролюємо кожну витрату і відповідаємо за результат підписом у договорі.</p>
+        <div class="usp-grid">
+          <article class="card usp-item"><div class="icon">🗓️</div><h3>8+ років досвіду</h3><p class="muted">Сформовані постачальники, перевірені маршрути і зрозумілі терміни виконання.</p></article>
+          <article class="card usp-item"><div class="icon">📑</div><h3>Прозора схема роботи</h3><p class="muted">Договір, фінансова звітність, узгодження витрат до їх появи.</p></article>
+          <article class="card usp-item"><div class="icon">🧑‍🔧</div><h3>Власна команда ремонту</h3><p class="muted">Керуємо якістю напряму, а не через посередників і випадкові СТО.</p></article>
+          <article class="card usp-item"><div class="icon">🧾</div><h3>Перевірка авто до ставки</h3><p class="muted">VIN-звіти, фотоархів, прогноз бюджету відновлення, оцінка ліквідності.</p></article>
+          <article class="card usp-item"><div class="icon">🌍</div><h3>Контроль логістики</h3><p class="muted">Від порту до майданчика в Україні - ви бачите статус і терміни в процесі.</p></article>
+          <article class="card usp-item"><div class="icon">💬</div><h3>Супровід до обліку</h3><p class="muted">Не залишаємо після доставки: документи, консультації, постановка на облік.</p></article>
+        </div>
+        <div class="risk-grid" style="margin-top:16px">
+          <div class="card"><b>Безпека грошей</b><p class="muted">Не даємо зробити ставку "всліпу": спершу аналіз, потім рішення й межа бюджету.</p></div>
+          <div class="card"><b>Безпека результату</b><p class="muted">Ремонт під контролем власної команди, без випадкових підрядників і хаотичних витрат.</p></div>
+          <div class="card"><b>Безпека рішення</b><p class="muted">Якщо модель або лот слабкі, ми скажемо про це прямо, навіть якщо це віддаляє покупку.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <div class="container">
+        <h2 class="section-title">FAQ</h2>
+        <p class="section-subtitle">Закриваємо типові питання до старту, щоб ви приймали рішення на фактах, а не на обіцянках.</p>
+        <div class="faq-list">
+          <details><summary>Скільки в середньому триває пригін авто?</summary><p class="muted">У середньому 65-85 днів залежно від аукціону, порту, сезону і маршруту доставки.</p></details>
+          <details><summary>Чи можна замовити пригін без ремонту?</summary><p class="muted">Так, можемо передати авто в стані "як прибуло", але зазвичай вигідніше робити під ключ.</p></details>
+          <details><summary>Як ви перевіряєте автомобіль перед покупкою?</summary><p class="muted">Використовуємо VIN-звіти, аналіз фото, історію торгів, ризики по пошкодженнях і ринкові ціни.</p></details>
+          <details><summary>З якими аукціонами працюєте?</summary><p class="muted">Copart, IAAI, Manheim (закритий майданчик США), а також перевірені майданчики Канади, Китаю та Європи з підтвердженою історією.</p></details>
+          <details><summary>Що з гарантіями?</summary><p class="muted">Фіксуємо обсяг робіт у договорі, надаємо звітність та підтвердження витрат.</p></details>
+          <details><summary>Як проходить оплата?</summary><p class="muted">Поетапно: страховий депозит, торги лота, логістика, митні платежі, ремонт.</p></details>
+          <details><summary>Чи допомагаєте з постановкою на облік?</summary><p class="muted">Так, супроводжуємо до отримання номерів та повного пакету документів.</p></details>
+          <details><summary>Чи працюєте з електромобілями?</summary><p class="muted">Так, маємо окрему експертизу по EV: батарея, стан модулів, електросистеми.</p></details>
+          <details><summary>Чи можна замовити авто під перепродаж?</summary><p class="muted">Так, розраховуємо модель з урахуванням ліквідності та ринкової маржі.</p></details>
+          <details><summary>Чи можлива дистанційна співпраця?</summary><p class="muted">Повністю. Всі ключові етапи підтверджуються фото, відео і документами онлайн.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="reveal">
+      <div class="container contacts-wrap">
+        <div class="card">
+          <h2 class="section-title" style="margin-top:0">Контакти</h2>
+          <p class="muted">Приїжджайте в офіс або залиште заявку - повернемось з консультацією протягом 15 хвилин у робочий час.</p>
+          <p><b>Адреса:</b> Київ, Кловський узвіз 7А</p>
+          <p><b>Телефон:</b> <a href="tel:+380664951570" style="color:var(--primary)">+380 66 495 15 70</a></p>
+          <p><b>Email:</b> <a href="mailto:urbanauto66@gmail.com" style="color:var(--primary)">urbanauto66@gmail.com</a></p>
+          <p><b>Графік:</b> Пн-Сб 09:00-19:00, Нд 10:00-16:00</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-modal-open="modalConsult">Запис на консультацію</button>
+            <button class="btn btn-secondary" data-modal-open="modalSelect">Заявка на підбір</button>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Карта офісу" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=%D0%9A%D0%BB%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D1%83%D0%B7%D0%B2%D1%96%D0%B7%207%D0%90%2C%20%D0%9A%D0%B8%D1%97%D0%B2&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <b>Urban Auto</b>
+        <div class="muted">Urban Auto / Пригін авто під ключ</div>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/urban_auto_ua/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/UrbanAutoUa1" target="_blank" rel="noopener">Telegram</a>
+        <a href="#">Політика конфіденційності</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating" aria-label="Месенджери">
+    <button class="float-btn telegram" type="button" data-modal-open="modalSelect">Отримати підбір</button>
+    <a class="float-btn call" href="tel:+380664951570">Подзвонити</a>
+  </div>
+
+  <div class="modal" id="modalSelect">
+    <div class="modal-card">
+      <div class="modal-head"><h3 style="margin:0">Квіз на підбір авто</h3><button class="close" data-close>✕</button></div>
+      <p class="modal-kicker">Короткий бриф у 4 кроки. Наприкінці ми збережемо ваш контакт і повернемося з реальними варіантами, а не загальними порадами.</p>
+      <div class="quiz-progress" id="quizProgress"><div class="quiz-progress-bar"></div></div>
+      <form class="lead-form" id="selectForm" data-lead-type="Заявка на підбір авто">
+        <div class="quiz-step active" data-step="1">
+          <div>
+            <b>1. Який формат авто вас цікавить?</b>
+            <p class="muted" style="margin:6px 0 0">Це допоможе нам одразу звузити коло лотів і не показувати випадкові варіанти.</p>
+          </div>
+          <div class="choice-grid">
+            <label class="choice-option"><input type="radio" name="car_type" value="Седан" required /><span class="choice-card">Седан</span></label>
+            <label class="choice-option"><input type="radio" name="car_type" value="Кросовер" required /><span class="choice-card">Кросовер</span></label>
+            <label class="choice-option"><input type="radio" name="car_type" value="Електро" required /><span class="choice-card">Електро</span></label>
+            <label class="choice-option"><input type="radio" name="car_type" value="Підбір під задачу" required /><span class="choice-card">Підбір під задачу</span></label>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-primary" type="button" data-quiz-next>Далі</button>
+          </div>
+        </div>
+        <div class="quiz-step" data-step="2">
+          <div>
+            <b>2. Який бюджет і модельний орієнтир?</b>
+            <p class="muted" style="margin:6px 0 0">Можна вказати ідеальну модель або просто рівень бюджету.</p>
+          </div>
+          <div class="form-grid">
+            <label>Бюджет, $<input class="input" type="number" name="budget" required /></label>
+            <label>Яке авто цікавить<input class="input" name="car" placeholder="Наприклад: BMW X3, Tesla Model 3" required /></label>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-secondary" type="button" data-quiz-prev>Назад</button>
+            <button class="btn btn-primary" type="button" data-quiz-next>Далі</button>
+          </div>
+        </div>
+        <div class="quiz-step" data-step="3">
+          <div>
+            <b>3. Що для вас критично в цій покупці?</b>
+            <p class="muted" style="margin:6px 0 0">Так ми зрозуміємо, на чому не можна економити: стан, термін, батарея, ліквідність чи ремонт.</p>
+          </div>
+          <div class="choice-grid">
+            <label class="choice-option"><input type="radio" name="priority" value="Мінімальний ризик" required /><span class="choice-card">Мінімальний ризик</span></label>
+            <label class="choice-option"><input type="radio" name="priority" value="Максимальна економія" required /><span class="choice-card">Максимальна економія</span></label>
+            <label class="choice-option"><input type="radio" name="priority" value="Швидкі терміни" required /><span class="choice-card">Швидкі терміни</span></label>
+            <label class="choice-option"><input type="radio" name="priority" value="Ліквідність на перепродаж" required /><span class="choice-card">Ліквідність на перепродаж</span></label>
+          </div>
+          <label>Коментар<textarea class="input" rows="3" name="comment" placeholder="Напишіть, що ще важливо: комплектація, місто, ремонт, пробіг"></textarea></label>
+          <label><input type="checkbox" name="repair" /> Хочу ремонт під ключ</label>
+          <div class="step-actions">
+            <button class="btn btn-secondary" type="button" data-quiz-prev>Назад</button>
+            <button class="btn btn-primary" type="button" data-quiz-next>Далі</button>
+          </div>
+        </div>
+        <div class="quiz-step" data-step="4">
+          <div>
+            <b>4. Куди відправити підбір і попередній бюджет?</b>
+            <p class="muted" style="margin:6px 0 0">Після відправки ми зв'яжемося з вами й надамо конкретні варіанти під ваш запит.</p>
+          </div>
+          <div class="form-grid">
+            <label>Ім'я<input class="input" name="name" required /></label>
+            <label>Телефон
+              <div class="phone-wrap">
+                <span class="phone-prefix">+38</span>
+                <input class="input phone-input" name="phone" required inputmode="numeric" autocomplete="off" placeholder="0661234567" maxlength="10" minlength="10" pattern="0(?!0{9})[0-9]{9}" title="Введіть коректний номер у форматі 0661234567" />
+              </div>
+            </label>
+          </div>
+          <div class="quiz-note">Працюємо по договору, показуємо фото/відео по етапах і не запускаємо витрати без погодження.</div>
+          <div class="step-actions">
+            <button class="btn btn-secondary" type="button" data-quiz-prev>Назад</button>
+            <button class="btn btn-primary" type="submit">Отримати 3 варіанти авто</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="modalConsult">
+    <div class="modal-card">
+      <div class="modal-head"><h3 style="margin:0">Запис на консультацію</h3><button class="close" data-close>✕</button></div>
+      <p class="modal-kicker">Для тих, хто хоче спочатку проговорити бюджет, ризики й формат співпраці голосом.</p>
+      <form class="lead-form" id="consultForm" data-lead-type="Запис на консультацію">
+        <div class="form-grid">
+          <label>Ім'я<input class="input" name="name" required /></label>
+          <label>Телефон
+            <div class="phone-wrap">
+              <span class="phone-prefix">+38</span>
+              <input class="input phone-input" name="phone" required inputmode="numeric" autocomplete="off" placeholder="0661234567" maxlength="10" minlength="10" pattern="0(?!0{9})[0-9]{9}" title="Введіть коректний номер у форматі 0661234567" />
+            </div>
+          </label>
+          <label>Зручний час<input class="input" type="time" name="time" required /></label>
+          <button class="btn btn-primary" type="submit">Записатись</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="modalQuick">
+    <div class="modal-card">
+      <div class="modal-head"><h3 style="margin:0">Швидкий розрахунок</h3><button class="close" data-close>✕</button></div>
+      <p class="modal-kicker">Заповніть базові параметри, і ми переведемо вас у калькулятор з уже підставленими даними.</p>
+      <form class="lead-form" id="quickForm">
+        <div class="form-grid">
+          <label>Ціна авто, $<input class="input" type="number" name="price" required /></label>
+          <label>Тип авто<select name="type"><option>Седан</option><option>Кросовер</option><option>Електро</option></select></label>
+          <label>Рік<input class="input" type="number" name="year" required /></label>
+          <button class="btn btn-primary" type="submit">Відкрити калькулятор</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="thanksModal">
+    <div class="modal-card">
+      <div class="modal-head"><h3 style="margin:0">Дякуємо!</h3><button class="close" data-close>✕</button></div>
+      <p>Ми зв'яжемось протягом 15 хв. Якщо питання термінове - натисніть кнопку "Подзвонити" внизу екрана.</p>
+      <button class="btn btn-primary" data-close>Закрити</button>
+    </div>
+  </div>
+
+  <div class="modal" id="caseModal">
+    <div class="modal-card">
+      <div class="modal-head"><h3 style="margin:0" id="caseModalTitle">Кейс</h3><button class="close" data-close>✕</button></div>
+      <div class="case-modal-grid">
+        <div class="case-modal-image" id="caseModalImage"></div>
+        <div>
+          <div class="case-modal-meta" id="caseModalMeta">
+            <span class="case-badge">Реальний кейс</span>
+            <span class="case-badge">Під ключ</span>
+          </div>
+          <p><b>Запит клієнта</b></p>
+          <p class="muted" id="caseModalRequest"></p>
+          <p><b>Де був ризик</b></p>
+          <p class="muted" id="caseModalRisk"></p>
+          <p><b>Що ми зробили</b></p>
+          <p class="muted" id="caseModalSolution"></p>
+          <p><b>Що отримав клієнт</b></p>
+          <p class="muted" id="caseModalResult"></p>
+          <button class="btn btn-primary" type="button" data-modal-open="modalSelect">Хочу схожий підбір</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || entry.target.dataset.done) return;
+        entry.target.dataset.done = '1';
+        const target = Number(entry.target.dataset.counter || 0);
+        const suffix = entry.target.dataset.suffix || '';
+        const start = performance.now();
+        const duration = 1300;
+
+        const animate = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          entry.target.textContent = Math.floor(target * eased) + suffix;
+          if (progress < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+      });
+    }, { threshold: 0.4 });
+
+    document.querySelectorAll('[data-counter]').forEach((c) => counterObserver.observe(c));
+
+    const calcBtn = document.getElementById('calcBtn');
+    const calcResult = document.querySelector('#calcResult strong');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+    const fuelSelect = document.getElementById('fuel');
+    const powerSelect = document.getElementById('power');
+    const powerLabel = document.getElementById('powerLabel');
+    const calcLeadForm = document.getElementById('calcLeadForm');
+    const calcLeadGate = document.getElementById('calcLeadGate');
+    const calcLeadPrice = document.getElementById('calcLeadPrice');
+    const calcLeadYear = document.getElementById('calcLeadYear');
+    const calcLeadFuel = document.getElementById('calcLeadFuel');
+    const calcLeadPower = document.getElementById('calcLeadPower');
+    const calcLeadTotal = document.getElementById('calcLeadTotal');
+    const selectForm = document.getElementById('selectForm');
+    const quizSteps = Array.from(selectForm.querySelectorAll('.quiz-step'));
+    const quizProgress = document.getElementById('quizProgress');
+    const caseModal = document.getElementById('caseModal');
+    const caseModalTitle = document.getElementById('caseModalTitle');
+    const caseModalImage = document.getElementById('caseModalImage');
+    const caseModalRequest = document.getElementById('caseModalRequest');
+    const caseModalRisk = document.getElementById('caseModalRisk');
+    const caseModalSolution = document.getElementById('caseModalSolution');
+    const caseModalResult = document.getElementById('caseModalResult');
+
+    const engineOptions = [0.8, 1.0, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.5, 2.7, 3.0, 3.2, 3.5, 4.0, 4.4, 5.0, 5.7, 6.0];
+    const batteryOptions = [24, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120];
+    const euroToUsd = 1.04;
+    let quizStepIndex = 0;
+    let calcLeadUnlocked = false;
+
+    function updateQuizProgress() {
+      const progress = ((quizStepIndex + 1) / quizSteps.length) * 100;
+      quizProgress.style.setProperty('--progress', `${progress}%`);
+    }
+
+    function showQuizStep(index) {
+      quizStepIndex = Math.max(0, Math.min(index, quizSteps.length - 1));
+      quizSteps.forEach((step, stepIndex) => {
+        step.classList.toggle('active', stepIndex === quizStepIndex);
+      });
+      updateQuizProgress();
+    }
+
+    function validateQuizStep(step) {
+      const inputs = Array.from(step.querySelectorAll('input, textarea, select')).filter((input) => input.hasAttribute('required'));
+      for (const input of inputs) {
+        if (!input.checkValidity()) {
+          input.reportValidity();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function setCalcLeadFields(total) {
+      calcLeadPrice.value = document.getElementById('price').value || '';
+      calcLeadYear.value = document.getElementById('year').value || '';
+      calcLeadFuel.value = fuelSelect.value;
+      calcLeadPower.value = powerSelect.value;
+      calcLeadTotal.value = total;
+    }
+
+    function updateCalcGateState() {
+      calcLeadGate.querySelector('b').textContent = calcLeadUnlocked ? 'Деталізацію відкрито' : 'Відкрийте деталізацію та заберіть прорахунок у месенджер';
+      calcLeadGate.querySelector('p').textContent = calcLeadUnlocked
+        ? 'Ми вже отримали ваш запит. Нижче залишається актуальна деталізація бюджету, а менеджер надішле її вам у месенджер.'
+        : 'Залиште контакти, і ми покажемо детальний бюджет, а також підкажемо, де в цьому кейсі можна зекономити без ризику.';
+    }
+
+    function renderPowerOptions() {
+      const fuel = fuelSelect.value;
+      const isElectric = fuel === 'electric';
+      const options = isElectric ? batteryOptions : engineOptions;
+      const defaultValue = isElectric ? '60' : '2.0';
+
+      powerLabel.firstChild.textContent = isElectric ? 'Потужність батареї (кВт)' : 'Об\'єм двигуна (л)';
+      powerSelect.innerHTML = options.map((value) => {
+        const stringValue = String(value);
+        const unit = isElectric ? 'кВт' : 'л';
+        const selected = stringValue === defaultValue ? ' selected' : '';
+        return `<option value="${stringValue}"${selected}>${stringValue} ${unit}</option>`;
+      }).join('');
+    }
+
+    function calculateCustoms() {
+      const price = Number(document.getElementById('price').value) || 0;
+      const year = Number(document.getElementById('year').value) || 2020;
+      const fuel = fuelSelect.value;
+      const powerValue = Number(powerSelect.value) || 0;
+      const age = Math.max(1, new Date().getFullYear() - year);
+
+      const deliveryToPort = 2500;
+      const deliveryToUkraine = 1900;
+      const delivery = deliveryToPort + deliveryToUkraine;
+      let duty = 0;
+      let excise = 0;
+      let vat = 0;
+      let hazardous = 0;
+
+      if (fuel === 'electric') {
+        excise = powerValue * euroToUsd;
+        hazardous = 100;
+      } else {
+        duty = price * 0.1;
+        if (fuel === 'diesel') {
+          excise = 75 * powerValue * (powerValue > 3.5 ? 2 : 1) * age * euroToUsd;
+        } else if (fuel === 'petrol') {
+          excise = 50 * powerValue * (powerValue > 3 ? 2 : 1) * age * euroToUsd;
+        } else {
+          excise = 40 * powerValue * age * euroToUsd;
+        }
+        vat = (price + delivery + duty + excise) * 0.2;
+      }
+
+      const total = price + delivery + duty + excise + vat + hazardous;
+      const powerName = fuel === 'electric' ? 'Потужність батареї' : 'Обʼєм двигуна';
+      const powerUnit = fuel === 'electric' ? 'кВт' : 'л';
+      const formattedTotal = '$' + total.toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+      calcResult.textContent = formattedTotal;
+      calcBreakdown.textContent = calcLeadUnlocked
+        ? `Ставка (лот): $${price.toLocaleString('en-US')} | ${powerName}: ${powerValue} ${powerUnit} | Логістика до порту: $${deliveryToPort.toLocaleString('en-US')} | Комплекс до України: $${deliveryToUkraine.toLocaleString('en-US')} | Мито: $${duty.toLocaleString('en-US')} | Акциз: $${excise.toLocaleString('en-US')} | ПДВ: $${vat.toLocaleString('en-US')}${fuel === 'electric' ? ` | Hazardous: $${hazardous.toLocaleString('en-US')}` : ''}. Розрахунок орієнтовний.`
+        : `Попередній бюджет: ${formattedTotal}. Щоб побачити повну деталізацію з податками, логістикою й підказкою, де можна зекономити, залиште контакт нижче.`;
+      setCalcLeadFields(formattedTotal);
+      updateCalcGateState();
+      return { total, formattedTotal };
+    }
+
+    renderPowerOptions();
+    fuelSelect.addEventListener('change', () => {
+      calcLeadUnlocked = false;
+      renderPowerOptions();
+      calculateCustoms();
+    });
+    powerSelect.addEventListener('change', () => {
+      calcLeadUnlocked = false;
+      calculateCustoms();
+    });
+    document.getElementById('price').addEventListener('input', () => {
+      calcLeadUnlocked = false;
+    });
+    document.getElementById('year').addEventListener('input', () => {
+      calcLeadUnlocked = false;
+    });
+    calcBtn.addEventListener('click', () => {
+      calcLeadUnlocked = false;
+      calculateCustoms();
+      calcLeadForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    calculateCustoms();
+
+    document.querySelectorAll('.ba-range').forEach((slider) => {
+      const target = document.getElementById(slider.dataset.target);
+      const wrap = target.closest('.slider-wrap');
+      wrap.style.setProperty('--split', `${slider.value}%`);
+      slider.addEventListener('input', (e) => {
+        wrap.style.setProperty('--split', `${e.target.value}%`);
+      });
+    });
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const caseCards = document.querySelectorAll('.case-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        caseCards.forEach((card) => {
+          const tags = card.dataset.tags;
+          const show = filter === 'all' || tags.includes(filter);
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    const modals = document.querySelectorAll('.modal');
+    const thanks = document.getElementById('thanksModal');
+    const leadEndpoint = 'https://formsubmit.co/ajax/n.kravchenko545@gmail.com';
+    const phoneRegex = /^0\d{9}$/;
+
+    function closeModal(el) { el.classList.remove('open'); }
+    function openModal(id) {
+      if (id === 'modalSelect') showQuizStep(0);
+      document.getElementById(id).classList.add('open');
+    }
+
+    function cleanPhone(raw) {
+      return String(raw || '').replace(/\D/g, '').slice(0, 10);
+    }
+
+    function isValidPhone(value) {
+      if (!value || value.length !== 10) return false;
+      if (value === '0000000000') return false;
+      return phoneRegex.test(value);
+    }
+
+    document.querySelectorAll('.phone-input').forEach((input) => {
+      input.addEventListener('input', () => {
+        input.value = cleanPhone(input.value);
+        const valid = isValidPhone(input.value.trim());
+        input.setCustomValidity(valid ? '' : 'Введіть коректний номер у форматі 0661234567');
+      });
+    });
+
+    document.querySelectorAll('[data-modal-open]').forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn.dataset.modalOpen));
+    });
+
+    selectForm.querySelectorAll('[data-quiz-next]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const currentStep = quizSteps[quizStepIndex];
+        if (!validateQuizStep(currentStep)) return;
+        showQuizStep(quizStepIndex + 1);
+      });
+    });
+
+    selectForm.querySelectorAll('[data-quiz-prev]').forEach((btn) => {
+      btn.addEventListener('click', () => showQuizStep(quizStepIndex - 1));
+    });
+
+    showQuizStep(0);
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => modals.forEach(closeModal));
+    });
+
+    modals.forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    async function submitLeadForm(form) {
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const oldText = submitBtn ? submitBtn.textContent : '';
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+      const leadType = form.dataset.leadType || 'Заявка з сайту';
+      const phoneField = form.querySelector('.phone-input');
+
+      if (phoneField) {
+        phoneField.value = cleanPhone(phoneField.value);
+        if (!isValidPhone(phoneField.value.trim())) {
+          phoneField.setCustomValidity('Введіть коректний номер у форматі 0661234567');
+          phoneField.reportValidity();
+          return;
+        }
+        phoneField.setCustomValidity('');
+        payload.phone = phoneField.value.trim().slice(1);
+      }
+
+      if ('repair' in payload) payload.repair = payload.repair ? 'Так' : 'Ні';
+
+      payload.lead_type = leadType;
+      payload.source = 'urban-auto-site';
+      payload.page = window.location.href;
+      payload.sent_at = new Date().toISOString();
+      payload._subject = `Urban Auto: ${leadType}`;
+      payload._captcha = 'false';
+      payload._template = 'table';
+
+      try {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Відправляємо...';
+        }
+
+        const response = await fetch(leadEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error('Lead request failed');
+
+        if (form.id === 'calcLeadForm') {
+          calcLeadUnlocked = true;
+          calculateCustoms();
+        }
+        modals.forEach(closeModal);
+        thanks.classList.add('open');
+        form.reset();
+        if (form.id === 'selectForm') showQuizStep(0);
+      } catch (error) {
+        alert('Не вдалося відправити заявку. Спробуйте ще раз або зателефонуйте нам.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = oldText;
+        }
+      }
+    }
+
+    ['selectForm', 'consultForm', 'calcLeadForm'].forEach((formId) => {
+      const form = document.getElementById(formId);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitLeadForm(form);
+      });
+    });
+
+    document.querySelectorAll('.case-card .case-cta').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.case-card');
+        caseModalTitle.textContent = card.dataset.caseTitle || 'Кейс';
+        caseModalImage.style.backgroundImage = `linear-gradient(180deg, rgba(11, 15, 24, 0.05), rgba(11, 15, 24, 0.62)), url('${card.dataset.caseImage}')`;
+        caseModalRequest.textContent = card.dataset.caseRequest || '';
+        caseModalRisk.textContent = card.dataset.caseRisk || '';
+        caseModalSolution.textContent = card.dataset.caseSolution || '';
+        caseModalResult.textContent = card.dataset.caseResult || '';
+        caseModal.classList.add('open');
+      });
+    });
+
+    document.getElementById('quickForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const price = Number(data.get('price')) || 0;
+      const year = Number(data.get('year')) || 2020;
+      const type = String(data.get('type'));
+      document.getElementById('price').value = price || 12000;
+      document.getElementById('year').value = year;
+      if (type.toLowerCase().includes('електро')) {
+        fuelSelect.value = 'electric';
+      } else if (type.toLowerCase().includes('кросовер')) {
+        fuelSelect.value = 'petrol';
+      } else {
+        fuelSelect.value = 'petrol';
+      }
+      fuelSelect.dispatchEvent(new Event('change'));
+      document.getElementById('modalQuick').classList.remove('open');
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(calculateCustoms, 300);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modals.forEach(closeModal);
+    });
+
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      parallaxEls.forEach((el, i) => {
+        const speed = 0.03 + i * 0.01;
+        el.style.setProperty('--parallax', `${y * speed}px`);
+      });
+    }, { passive: true });
+
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(70, Math.floor(window.innerWidth / 18));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.3,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(214, 120, 120, 0.65)';
+        ctx.fill();
+      });
+      requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    drawParticles();
+  </script>
+</body>
+</html>
